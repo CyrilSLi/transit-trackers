@@ -14,7 +14,9 @@ models = ( # Update from and/or contribute to the CPTDB Wiki
     (823, 825, "BYD K8M"),
     (860, 861, "BYD K7M"),
     (862, 869, "BYD K7M-ER"),
-    (1601, 1607, "Ford E450")
+    (870, 875, "BYD K7M-ER"),
+    (1601, 1607, "Ford E450"),
+    (1702, 1703, "Defender")
 )
 
 models = {k: v for start, end, v in models for k in range(start, end + 1)}
