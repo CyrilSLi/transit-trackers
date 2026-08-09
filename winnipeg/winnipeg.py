@@ -1,15 +1,19 @@
 import requests as r, time, threading
-from datetime import datetime
+from datetime import datetime, timedelta
 
 bus_ids = [
+    "--- 200s NOT PHOTOGRAPHED ---",
+    205, 217,
     "--- XHE40 & XHE60 ---",
     284, 285, 286, 287, 292, 293, 294, 295,
     "--- XE40 & XE60 ---",
     288, 289, 290, 291, 296, 297, 298, 299, 641, 642, 643, 644, 645, 646, 647, 648, 649, 650, 651, 652, 653, 654, 655, 656, 657, 658, 659, 660, 661, 662, 663, 664,
     "--- Photographed 900s ---",
-    930, 931, 933, 938, 940, 945, 947, 948, 949,
+    931, 933, 938, 940, 945, 947, 948, 949,
+    "--- Photographed 200s ---",
+    202, 207, 223, 228, 235, 238, 239, 240, 247, 251, 255, 256, 257, 258, 270, 276, 277,
     "--- Pride ---",
-    980
+    369, 980
 ]
 
 base64_chars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz|~" # Sortable by ASCII order
@@ -61,7 +65,7 @@ def main ():
             } [i ["service_type"].lower ()]
             break
     else:
-        service_id = max (0, datetime.today ().weekday () - 4) + 1 # Mon-Fri: 1, Sat: 2, Sun: 3
+        service_id = max (0, (datetime.now () - timedelta (hours = 3)).weekday () - 4) + 1 # Mon-Fri: 1, Sat: 2, Sun: 3
 
     threads = []
     for i in bus_ids:
