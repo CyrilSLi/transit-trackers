@@ -1,7 +1,7 @@
 import requests as r
 
 headers = {
-    "Referrer": "https://link.rideralerts.com/InfoPoint/",
+    "Referer": "https://link.rideralerts.com/InfoPoint/",
     "Host": "link.rideralerts.com",
     "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
     "X-Requested-With": "XMLHttpRequest",
