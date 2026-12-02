@@ -24,6 +24,8 @@ models = { # Update from and/or contribute to the CPTDB Wiki
     201: "XD35",
     202: "XD35",
     203: "XD35",
+    241: "Cutaway",
+    242: "Cutaway",
     261: "XD35",
     262: "XD35",
     263: "XD35",
