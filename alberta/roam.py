@@ -124,6 +124,7 @@ models = { # Update from and/or contribute to the CPTDB Wiki
     1056: "Challenger",
     1058: "Challenger",
 }
-routes = {i["route_id"]: i["route_long_name"] for i in r.get("https://dashboard.roamtransit.com/GTFSv2/populate_live_routes.php", headers=headers).json()}
+routes = r.get("https://dashboard.roamtransit.com/GTFSv2/populate_live_routes.php", headers=headers).json()
+routes = {i["route_id"]: (i["route_long_name"].replace("Route ", "").replace(" - ", " ").replace("  ", " "))[:24] for i in routes}
 
 print("Bus   Model       Route\n" + "\n".join(f'{str(k).ljust(6)}{models.get(k, "N/A").ljust(12)}{routes.get(v, "N/A")}' for k, v in sorted(vehicles.items())))
